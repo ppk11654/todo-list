@@ -1,0 +1,78 @@
+<!-- frontend/public/index.html (替換原有內容) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Todo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="background-grid"></div>
+    <div id="app">
+        <header class="main-header">
+            <h1 class="neon-text">我的待辦</h1>
+            <button id="add-todo-btn" class="neon-button">
+                <span>＋</span> 新增待辦
+            </button>
+        </header>
+
+        <main id="main-content">
+            <!-- Loading, Empty, Error, or Todo List will be rendered here -->
+        </main>
+    </div>
+
+    <!-- Add Todo Modal -->
+    <div id="add-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2 class="neon-text-small">新增待辦</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+            <form id="add-todo-form">
+                <div class="form-group">
+                    <input type="text" id="todo-content-input" placeholder="輸入待辦內容..." required minlength="1"
+                        maxlength="100">
+                    <p class="error-message"></p>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">取消</button>
+                    <button type="submit" class="submit-btn neon-gradient-button">
+                        <span class="btn-text">新增</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-card small-modal">
+            <div class="modal-header alert-header">
+                <h2 class="neon-text-small">確定刪除嗎？</h2>
+            </div>
+            <p id="delete-confirm-text"></p>
+            <div class="form-actions">
+                <button type="button" class="cancel-btn">取消</button>
+                <button id="confirm-delete-btn" class="submit-btn delete-btn">
+                    <span class="btn-text">確定刪除</span>
+                    <span class="spinner hidden"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/components/toast.js"></script>
+    <script src="/js/components/modal.js"></script>
+    <script src="/js/components/todo.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>
